@@ -1,3 +1,4 @@
+import 'package:barbearia_pacheco/core/widgets/branding_images.dart';
 import 'package:barbearia_pacheco/core/widgets/custom_button_login.dart';
 import 'package:barbearia_pacheco/core/widgets/custom_input_login.dart';
 import 'package:barbearia_pacheco/features/auth/controllers/login_cubit.dart';
@@ -87,14 +88,7 @@ class _LoginPageState extends State<LoginPage> {
           builder: (context, state) {
             return Stack(
               children: [
-                Container(
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/images/barbearia_bg.png'),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
+                const BrandingBackdrop(),
 
                 Container(
                   decoration: BoxDecoration(
@@ -127,10 +121,7 @@ class _LoginPageState extends State<LoginPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SizedBox(height: topSpacing),
-                              Image.asset(
-                                'assets/images/barbearia_logo.png',
-                                height: logoHeight,
-                              ),
+                              BrandingLogo(height: logoHeight),
                               const SizedBox(height: 20),
                               const Text(
                                 "Acesse sua conta",

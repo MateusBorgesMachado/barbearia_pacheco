@@ -34,5 +34,16 @@ String userFacingError(Object error) {
     return 'Informe o nome do cliente.';
   }
 
+  if (lower.contains('photo_access_denied') ||
+      lower.contains('photo access') ||
+      lower.contains('permission') && lower.contains('photo')) {
+    return 'Permita o acesso às fotos para escolher uma imagem.';
+  }
+
+  if (lower.contains('cliente não encontrado') ||
+      lower.contains('cliente nao encontrado')) {
+    return 'Esse cliente não está mais disponível.';
+  }
+
   return text;
 }

@@ -1,4 +1,5 @@
 import 'package:barbearia_pacheco/core/utils/date_formatters.dart';
+import 'package:barbearia_pacheco/core/widgets/branding_images.dart';
 import 'package:barbearia_pacheco/features/appointments/controllers/appointment_cubit.dart';
 import 'package:barbearia_pacheco/features/appointments/controllers/appointment_state.dart';
 import 'package:barbearia_pacheco/features/appointments/data/appointment_repository.dart';
@@ -188,14 +189,7 @@ class _HomePageState extends State<HomePage> {
                   height: screenHeight * 0.45,
                   child: Stack(
                     children: [
-                      Container(
-                        decoration: const BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage('assets/images/barbearia_bg.png'),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
+                      const BrandingBackdrop(),
                       Container(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -233,10 +227,7 @@ class _HomePageState extends State<HomePage> {
                           ),
                         ),
                       ),
-                      Image.asset(
-                        'assets/images/barbearia_logo.png',
-                        height: logoHeight,
-                      ),
+                      BrandingLogo(height: logoHeight),
                       SizedBox(height: topSpacing),
                       Text(
                         "Agende seu horário",

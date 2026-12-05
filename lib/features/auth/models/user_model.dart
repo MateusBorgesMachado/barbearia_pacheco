@@ -4,6 +4,7 @@ class UserModel {
   final String email;
   final String role;
   final bool isActive;
+  final String? avatarUrl;
 
   UserModel({
     required this.id,
@@ -11,6 +12,7 @@ class UserModel {
     required this.email,
     required this.role,
     this.isActive = true,
+    this.avatarUrl,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class UserModel {
       email: json['email'] as String,
       role: json['role'] as String,
       isActive: json['is_active'] as bool? ?? true,
+      avatarUrl: json['avatar_url'] as String?,
     );
   }
 
@@ -30,6 +33,7 @@ class UserModel {
       'email': email,
       'role': role,
       'is_active': isActive,
+      'avatar_url': avatarUrl,
     };
   }
 
@@ -38,6 +42,7 @@ class UserModel {
     String? email,
     String? role,
     bool? isActive,
+    String? avatarUrl,
   }) {
     return UserModel(
       id: id,
@@ -45,6 +50,7 @@ class UserModel {
       email: email ?? this.email,
       role: role ?? this.role,
       isActive: isActive ?? this.isActive,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
     );
   }
 }

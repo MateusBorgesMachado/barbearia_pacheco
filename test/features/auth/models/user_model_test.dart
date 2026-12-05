@@ -17,6 +17,7 @@ void main() {
       'email': 'ana@example.com',
       'role': 'barber',
       'is_active': true,
+      'avatar_url': null,
     });
   });
 
@@ -30,6 +31,23 @@ void main() {
     });
 
     expect(user.isActive, isFalse);
+    expect(user.avatarUrl, isNull);
+  });
+
+  test('fromJson lê a foto de perfil', () {
+    final user = UserModel.fromJson({
+      'id': 'user-1',
+      'name': 'Ana Costa',
+      'email': 'ana@example.com',
+      'role': 'barber',
+      'avatar_url': 'https://cdn.example/avatar.png',
+    });
+
+    expect(user.avatarUrl, 'https://cdn.example/avatar.png');
+    expect(
+      user.copyWith(name: 'Ana Lima').avatarUrl,
+      'https://cdn.example/avatar.png',
+    );
   });
 
   test('copyWith troca só os campos informados', () {

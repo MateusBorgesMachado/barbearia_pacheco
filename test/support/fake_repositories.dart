@@ -1,11 +1,14 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:barbearia_pacheco/features/appointments/data/appointment_repository.dart';
 import 'package:barbearia_pacheco/features/appointments/models/appointment_model.dart';
 import 'package:barbearia_pacheco/features/auth/data/auth_repository.dart';
 import 'package:barbearia_pacheco/features/auth/models/user_model.dart';
+import 'package:barbearia_pacheco/features/config/data/media_repository.dart';
 import 'package:barbearia_pacheco/features/config/data/service_repository.dart';
 import 'package:barbearia_pacheco/features/config/models/service_model.dart';
+import 'package:barbearia_pacheco/features/config/models/shop_branding.dart';
 
 UserModel sampleUser({
   String id = 'user-1',
@@ -43,6 +46,10 @@ class FakeAuthRepository implements AuthRepository {
   String? updatedName;
   bool? updatedActive;
   bool signedOut = false;
+  List<UserModel> clients = [];
+  String? promotedUserId;
+  Object? listClientsError;
+  Object? promoteError;
 
   @override
   Future<UserModel> signIn({
@@ -105,6 +112,79 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async {
     signedOut = true;
+  }
+
+  @override
+  Future<List<UserModel>> listClients() async {
+    if (listClientsError != null) throw listClientsError!;
+    return clients.where((client) => client.role == 'client').toList();
+  }
+
+  @override
+  Future<void> promoteClientToBarber(String userId) async {
+    promotedUserId = userId;
+    if (promoteError != null) throw promoteError!;
+    clients = [
+      for (final client in clients)
+        if (client.id == userId)
+          client.copyWith(role: 'barber', isActive: true)
+        else
+          client,
+    ];
+  }
+}
+
+class FakeMediaRepository implements MediaRepository {
+  ShopBranding branding = const ShopBranding();
+  Object? fetchError;
+  Object? uploadError;
+  String? lastAvatarUserId;
+  String? lastAvatarMime;
+  int avatarUploads = 0;
+  int logoUploads = 0;
+  int backgroundUploads = 0;
+
+  @override
+  Future<ShopBranding> fetchBranding() async {
+    if (fetchError != null) throw fetchError!;
+    return branding;
+  }
+
+  @override
+  Future<String> uploadAvatar({
+    required String userId,
+    required Uint8List bytes,
+    required String mimeType,
+  }) async {
+    lastAvatarUserId = userId;
+    lastAvatarMime = mimeType;
+    avatarUploads++;
+    if (uploadError != null) throw uploadError!;
+    return 'https://cdn.example/avatar.png';
+  }
+
+  @override
+  Future<ShopBranding> uploadLogo({
+    required Uint8List bytes,
+    required String mimeType,
+  }) async {
+    logoUploads++;
+    if (uploadError != null) throw uploadError!;
+    branding = branding.copyWith(logoUrl: 'https://cdn.example/logo.png');
+    return branding;
+  }
+
+  @override
+  Future<ShopBranding> uploadBackground({
+    required Uint8List bytes,
+    required String mimeType,
+  }) async {
+    backgroundUploads++;
+    if (uploadError != null) throw uploadError!;
+    branding = branding.copyWith(
+      backgroundUrl: 'https://cdn.example/background.png',
+    );
+    return branding;
   }
 }
 

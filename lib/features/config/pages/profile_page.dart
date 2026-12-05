@@ -1,4 +1,5 @@
 import 'package:barbearia_pacheco/core/utils/error_messages.dart';
+import 'package:barbearia_pacheco/core/widgets/branding_images.dart';
 import 'package:barbearia_pacheco/features/auth/data/auth_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -185,11 +186,7 @@ class _ProfilePageState extends State<ProfilePage> {
         child: Column(
           children: [
             const SizedBox(height: 40),
-            const CircleAvatar(
-              radius: 50,
-              backgroundColor: Color(0xFF141414),
-              child: Icon(Icons.person, size: 50, color: Colors.white54),
-            ),
+            AvatarPhoto(url: _currentUser?.avatarUrl, radius: 50),
             const SizedBox(height: 16),
             Text(
               _currentUser?.name ?? "Carregando...",

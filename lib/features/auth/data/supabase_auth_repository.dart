@@ -61,6 +61,27 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<List<UserModel>> listClients() async {
+    final rows = await _supabaseClient
+        .from('users')
+        .select()
+        .eq('role', 'client')
+        .order('name');
+
+    return (rows as List)
+        .map((row) => UserModel.fromJson(Map<String, dynamic>.from(row as Map)))
+        .toList();
+  }
+
+  @override
+  Future<void> promoteClientToBarber(String userId) async {
+    await _supabaseClient.rpc(
+      'promote_client_to_barber',
+      params: {'p_user_id': userId},
+    );
+  }
+
+  @override
   Future<void> resetPassword(String email) async {
     await _supabaseClient.auth.resetPasswordForEmail(email.trim());
   }

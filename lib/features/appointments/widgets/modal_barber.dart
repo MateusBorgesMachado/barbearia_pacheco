@@ -1,3 +1,4 @@
+import 'package:barbearia_pacheco/core/widgets/branding_images.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -13,7 +14,7 @@ class ModalBarbeiro extends StatelessWidget {
     return FutureBuilder<List<Map<String, dynamic>>>(
       future: supabase
           .from('users')
-          .select('id, name')
+          .select('id, name, avatar_url')
           .eq('role', 'barber')
           .eq('is_active', true)
           .order('name', ascending: true),
@@ -46,11 +47,14 @@ class ModalBarbeiro extends StatelessWidget {
           children: barbers.map((barber) {
             final String id = barber["id"] as String;
             final String name = barber["name"] as String;
+            final String? avatarUrl = barber["avatar_url"] as String?;
 
             return ListTile(
-              leading: const CircleAvatar(
+              leading: AvatarPhoto(
+                url: avatarUrl,
+                radius: 20,
                 backgroundColor: Colors.white12,
-                child: Icon(Icons.person, color: Colors.white),
+                iconColor: Colors.white,
               ),
               title: Text(name, style: const TextStyle(color: Colors.white)),
               trailing: const Icon(Icons.chevron_right, color: Colors.white30),

@@ -38,10 +38,7 @@ void main() {
       userFacingError(Exception('permission denied')),
       'Você não tem permissão para essa ação.',
     );
-    expect(
-      userFacingError('42501'),
-      'Você não tem permissão para essa ação.',
-    );
+    expect(userFacingError('42501'), 'Você não tem permissão para essa ação.');
     expect(
       userFacingError(Exception('Selecione ao menos um serviço')),
       'Selecione ao menos um serviço para agendar.',
@@ -53,6 +50,14 @@ void main() {
     expect(
       userFacingError(Exception('Informe o nome do cliente')),
       'Informe o nome do cliente.',
+    );
+    expect(
+      userFacingError(Exception('Cliente não encontrado')),
+      'Esse cliente não está mais disponível.',
+    );
+    expect(
+      userFacingError(Exception('photo_access_denied')),
+      'Permita o acesso às fotos para escolher uma imagem.',
     );
   });
 

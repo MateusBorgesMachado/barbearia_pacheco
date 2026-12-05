@@ -27,6 +27,10 @@ abstract class AuthRepository {
     required bool isActive,
   });
 
+  Future<List<UserModel>> listClients();
+
+  Future<void> promoteClientToBarber(String userId);
+
   Future<void> resetPassword(String email);
 
   Future<void> signOut();
